@@ -1,5 +1,9 @@
 import './style.css'
 
+const genLimit = 151
+let limit = 15
+let offset = 0
+
 type TypeProps = {
   slot: number
   type: {
@@ -23,7 +27,20 @@ type PokemonProps = {
   types: TypeProps[]
 }
 
-const fetchPokemonData = async (url: string) => {
+const lastPageReached = () => offset + limit >= genLimit
+
+const updateQueryParameters = () => {
+  offset += limit
+
+  if (lastPageReached()) {
+    limit = genLimit - offset
+  }
+}
+
+const getApiUrl = (limit: number, offset: number) =>
+  `https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`
+
+const fetchPokemonData = async (url: string): Promise<PokemonProps[]> => {
   const response = await fetch(url)
   const { results } = await response.json()
   const promises = results.map(
@@ -36,7 +53,7 @@ const fetchPokemonData = async (url: string) => {
 }
 
 const createPokemonCard = ({ id, name, sprites, types }: PokemonProps) => {
-  const { front_default: sriteUrl } = sprites.other['official-artwork']
+  const { front_default: spriteUrl } = sprites.other['official-artwork']
   const pokemonTypes = types.map(({ type }) => type.name)
   const [primaryType] = pokemonTypes
 
@@ -44,8 +61,9 @@ const createPokemonCard = ({ id, name, sprites, types }: PokemonProps) => {
   figure.classList.add('sprite')
 
   const img = document.createElement('img')
-  img.src = sriteUrl
+  img.src = spriteUrl
   img.alt = name
+  img.loading = 'lazy'
 
   figure.appendChild(img)
 
@@ -86,18 +104,38 @@ const createPokemonCard = ({ id, name, sprites, types }: PokemonProps) => {
   return li
 }
 
-const renderPokedex = async (pokedex: HTMLUListElement) => {
+const renderPokedex = async (
+  pokedex: HTMLUListElement,
+  observer: IntersectionObserver
+) => {
   const fragment = document.createDocumentFragment()
-  const url = 'https://pokeapi.co/api/v2/pokemon?limit=9'
+  const url = getApiUrl(limit, offset)
   const pokemons = await fetchPokemonData(url)
 
-  pokemons.forEach(pokemon => {
+  pokemons.forEach((pokemon: PokemonProps) => {
     const pokemonCard = createPokemonCard(pokemon)
 
     fragment.appendChild(pokemonCard)
   })
 
   pokedex.appendChild(fragment)
+  observer.observe(pokedex.lastElementChild!)
+}
+
+const createInfiniteScrollObserver = (pokedex: HTMLUListElement) => {
+  const handleIntersect: IntersectionObserverCallback = async (
+    [lastCard]: IntersectionObserverEntry[],
+    observer: IntersectionObserver
+  ) => {
+    if (lastCard.isIntersecting && !lastPageReached()) {
+      observer.unobserve(lastCard.target)
+
+      updateQueryParameters()
+      await renderPokedex(pokedex, observer)
+    }
+  }
+
+  return new IntersectionObserver(handleIntersect, { rootMargin: '100px' })
 }
 
 const renderApp = async () => {
@@ -107,7 +145,8 @@ const renderApp = async () => {
   const app = document.querySelector('#app')!
   app.appendChild(pokedex)
 
-  await renderPokedex(pokedex)
+  const lastCardObserver = createInfiniteScrollObserver(pokedex)
+  await renderPokedex(pokedex, lastCardObserver)
 }
 
 renderApp()
