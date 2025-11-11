@@ -1,6 +1,13 @@
 :root {
   --background: 24, 10%, 10%;
+  --card-background: 240, 10%, 4%;
   --text-primary: 240, 5%, 96%;
+
+  --fire: 20, 80%, 55%;
+  --flying: 210, 60%, 55%;
+  --grass: 120, 50%, 50%;
+  --poison: 280, 50%, 50%;
+  --water: 210, 80%, 55%;
 
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   text-rendering: optimizeLegibility;
@@ -19,4 +26,146 @@ body {
 
   background-color: hsl(var(--background));
   color: hsl(var(--text-primary));
+}
+
+.pokedex {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem;
+
+  width: 90vw;
+  max-width: 96rem;
+  margin: 4rem auto;
+  padding: 1.5rem;
+
+  border-radius: 0.75rem;
+
+  list-style: none;
+}
+
+.pokemon-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1rem;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 1rem;
+
+  background-color: hsl(var(--card-background));
+  border: 0.125rem solid hsla(var(--primary-type), 50%);
+  border-radius: 0.75rem;
+
+  &.fire {
+    --primary-type: var(--fire);
+  }
+
+  &.grass {
+    --primary-type: var(--grass);
+  }
+
+  &.water {
+    --primary-type: var(--water);
+  }
+}
+
+.sprite {
+  width: 40%;
+  position: relative;
+
+  img {
+    width: 100%;
+    position: relative;
+
+    z-index: 1;
+  }
+
+  &::after {
+    content: '';
+    display: block;
+
+    width: 150%;
+    aspect-ratio: 1 / 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+      circle,
+      hsla(var(--primary-type), 60%),
+      transparent 65%
+    );
+    border-radius: 50%;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+
+  height: 90%;
+  width: 40%;
+
+  font-size: 0.825rem;
+
+  header {
+    display: flex;
+    flex-direction: column-reverse;
+
+    h2 {
+      font-size: 1.25em;
+      text-transform: capitalize;
+      white-space: nowrap;
+    }
+
+    p {
+      font-size: 0.75em;
+    }
+  }
+
+  .types {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+
+    list-style: none;
+
+    li {
+      width: 50%;
+      padding: 0.125rem 0.25rem 0.25rem;
+
+      border-radius: 1rem;
+      font-size: 0.75em;
+      text-align: center;
+    }
+
+    .fire {
+      background-color: hsla(var(--fire), 40%);
+      border: 1px solid hsl(var(--fire));
+    }
+
+    .flying {
+      background-color: hsla(var(--flying), 40%);
+      border: 1px solid hsl(var(--flying));
+    }
+
+    .grass {
+      background-color: hsla(var(--grass), 40%);
+      border: 1px solid hsl(var(--grass));
+    }
+
+    .poison {
+      background-color: hsla(var(--poison), 40%);
+      border: 1px solid hsl(var(--poison));
+    }
+
+    .water {
+      background-color: hsla(var(--water), 40%);
+      border: 1px solid hsl(var(--water));
+    }
+  }
 }
