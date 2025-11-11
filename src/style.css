@@ -66,6 +66,7 @@ body {
 
   width: 100%;
   aspect-ratio: 16 / 9;
+  container-type: inline-size;
   padding: 1rem;
 
   background-color: hsl(var(--card-background));
@@ -184,7 +185,7 @@ body {
   height: 90%;
   width: 40%;
 
-  font-size: 0.825rem;
+  font-size: clamp(0.75rem, 6.25cqi, 1.625rem);
 
   header {
     display: flex;
