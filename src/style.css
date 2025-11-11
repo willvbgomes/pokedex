@@ -1,12 +1,26 @@
 :root {
-  --background: 24, 10%, 10%;
+  --background: 350, 91%, 45%;
   --card-background: 240, 10%, 4%;
+  --pokedex-background: 24, 10%, 10%;
   --text-primary: 240, 5%, 96%;
 
+  --bug: 90, 60%, 45%;
+  --dark: 240, 25%, 25%;
+  --dragon: 260, 80%, 50%;
+  --electric: 50, 90%, 55%;
+  --fairy: 330, 60%, 75%;
+  --fighting: 0, 65%, 45%;
   --fire: 20, 80%, 55%;
-  --flying: 210, 60%, 55%;
+  --flying: 220, 60%, 70%;
+  --ghost: 260, 40%, 45%;
   --grass: 120, 50%, 50%;
+  --ground: 35, 60%, 50%;
+  --ice: 180, 60%, 75%;
+  --normal: 40, 15%, 65%;
   --poison: 280, 50%, 50%;
+  --psychic: 330, 70%, 60%;
+  --rock: 40, 50%, 45%;
+  --steel: 210, 15%, 70%;
   --water: 210, 80%, 55%;
 
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -38,6 +52,7 @@ body {
   margin: 4rem auto;
   padding: 1.5rem;
 
+  background-color: hsl(var(--pokedex-background));
   border-radius: 0.75rem;
 
   list-style: none;
@@ -57,12 +72,72 @@ body {
   border: 0.125rem solid hsla(var(--primary-type), 50%);
   border-radius: 0.75rem;
 
+  &.bug {
+    --primary-type: var(--bug);
+  }
+
+  &.dark {
+    --primary-type: var(--dark);
+  }
+
+  &.dragon {
+    --primary-type: var(--dragon);
+  }
+
+  &.electric {
+    --primary-type: var(--electric);
+  }
+
+  &.fairy {
+    --primary-type: var(--fairy);
+  }
+
+  &.fighting {
+    --primary-type: var(--fighting);
+  }
+
   &.fire {
     --primary-type: var(--fire);
   }
 
+  &.flying {
+    --primary-type: var(--flying);
+  }
+
+  &.ghost {
+    --primary-type: var(--ghost);
+  }
+
   &.grass {
     --primary-type: var(--grass);
+  }
+
+  &.ground {
+    --primary-type: var(--ground);
+  }
+
+  &.ice {
+    --primary-type: var(--ice);
+  }
+
+  &.normal {
+    --primary-type: var(--normal);
+  }
+
+  &.poison {
+    --primary-type: var(--poison);
+  }
+
+  &.psychic {
+    --primary-type: var(--psychic);
+  }
+
+  &.rock {
+    --primary-type: var(--rock);
+  }
+
+  &.steel {
+    --primary-type: var(--steel);
   }
 
   &.water {
@@ -143,6 +218,36 @@ body {
       text-align: center;
     }
 
+    .bug {
+      background-color: hsla(var(--bug), 40%);
+      border: 1px solid hsl(var(--bug));
+    }
+
+    .dark {
+      background-color: hsla(var(--dark), 40%);
+      border: 1px solid hsl(var(--dark));
+    }
+
+    .dragon {
+      background-color: hsla(var(--dragon), 40%);
+      border: 1px solid hsl(var(--dragon));
+    }
+
+    .electric {
+      background-color: hsla(var(--electric), 40%);
+      border: 1px solid hsl(var(--electric));
+    }
+
+    .fairy {
+      background-color: hsla(var(--fairy), 40%);
+      border: 1px solid hsl(var(--fairy));
+    }
+
+    .fighting {
+      background-color: hsla(var(--fighting), 40%);
+      border: 1px solid hsl(var(--fighting));
+    }
+
     .fire {
       background-color: hsla(var(--fire), 40%);
       border: 1px solid hsl(var(--fire));
@@ -153,14 +258,49 @@ body {
       border: 1px solid hsl(var(--flying));
     }
 
+    .ghost {
+      background-color: hsla(var(--ghost), 40%);
+      border: 1px solid hsl(var(--ghost));
+    }
+
     .grass {
       background-color: hsla(var(--grass), 40%);
       border: 1px solid hsl(var(--grass));
     }
 
+    .ground {
+      background-color: hsla(var(--ground), 40%);
+      border: 1px solid hsl(var(--ground));
+    }
+
+    .ice {
+      background-color: hsla(var(--ice), 40%);
+      border: 1px solid hsl(var(--ice));
+    }
+
+    .normal {
+      background-color: hsla(var(--normal), 40%);
+      border: 1px solid hsl(var(--normal));
+    }
+
     .poison {
       background-color: hsla(var(--poison), 40%);
       border: 1px solid hsl(var(--poison));
+    }
+
+    .psychic {
+      background-color: hsla(var(--psychic), 40%);
+      border: 1px solid hsl(var(--psychic));
+    }
+
+    .rock {
+      background-color: hsla(var(--rock), 40%);
+      border: 1px solid hsl(var(--rock));
+    }
+
+    .steel {
+      background-color: hsla(var(--steel), 40%);
+      border: 1px solid hsl(var(--steel));
     }
 
     .water {
