@@ -143,6 +143,7 @@ const renderApp = async () => {
   pokedex.classList.add('pokedex')
 
   const app = document.querySelector('#app')!
+  app.innerHTML = '<h1>Pokédex</h1>'
   app.appendChild(pokedex)
 
   const lastCardObserver = createInfiniteScrollObserver(pokedex)
