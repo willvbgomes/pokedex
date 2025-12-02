@@ -35,6 +35,20 @@
   padding: 0;
 }
 
+#app {
+  display: grid;
+  gap: 2rem;
+  justify-content: center;
+
+  margin: 2rem auto;
+
+  h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    text-align: center;
+    text-shadow: 0 0.125rem 0.125rem hsl(var(--card-background));
+  }
+}
+
 body {
   min-height: 100dvh;
 
@@ -49,7 +63,7 @@ body {
 
   width: 90vw;
   max-width: 96rem;
-  margin: 4rem auto;
+  /* margin: 0 auto; */
   padding: 1.5rem;
 
   background-color: hsl(var(--pokedex-background));
